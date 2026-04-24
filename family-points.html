@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>もりの家族きろく</title>
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #fefaf3;
+    --beige: #f5efe6;
+    --sand: #ead9b9;
+    --terracotta: #c2825a;
+    --chocolate: #8a5838;
+    --sage: #a8b590;
+    --mustard: #c9b88a;
+    --cheek: #d4926a;
+    --ink: #3d3225;
+    --ink-soft: #8a7860;
+    --pink-soft: #e8b8a0;
+    --green-soft: #b5c4a0;
+  }
+
+  body {
+    font-family: 'Zen Maru Gothic', 'Kosugi Maru', sans-serif;
+    background: var(--beige);
+    min-height: 100vh;
+    color: var(--ink);
+    padding-bottom: 80px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ヘッダー */
+  .header {
+    background: rgba(254, 250, 243, 0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 2px solid var(--sand);
+    padding: 12px 16px;
+  }
+  .header-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .user-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+  }
+  .user-name { font-weight: 700; color: var(--ink); }
+  .points-badge {
+    background: var(--sand);
+    padding: 4px 12px;
+    border-radius: 999px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .points-value {
+    font-weight: 900;
+    color: var(--chocolate);
+    font-size: 0.95rem;
+  }
+  .points-label {
+    font-size: 0.65rem;
+    color: var(--ink-soft);
+    margin-top: -2px;
+  }
+
+  /* メイン */
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* 日付バー */
+  .date-bar {
+    background: white;
+    border-radius: 16px;
+    padding: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 6px rgba(61, 50, 37, 0.05);
+  }
+  .date-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .date-btn:hover { background: var(--beige); }
+  .date-center {
+    flex: 1;
+    text-align: center;
+  }
+  .date-input {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+    width: 100%;
+    padding: 2px 0;
+  }
+  .date-input:focus { outline: none; }
+  .date-sub {
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    margin-top: -2px;
+  }
+  .today-tag {
+    color: var(--terracotta);
+    font-weight: 900;
+    margin-left: 6px;
+  }
+
+  /* 動物ヘッダー */
+  .animal-header {
+    background: linear-gradient(135deg, #fefaf3 0%, #f5efe6 100%);
+    border-radius: 24px;
+    padding: 20px 16px;
+    margin-bottom: 16px;
+    text-align: center;
+    border: 2px solid var(--sand);
+    position: relative;
+    overflow: hidden;
+  }
+  .animal-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 20%, var(--sand) 0%, transparent 30%),
+                radial-gradient(circle at 80% 80%, var(--green-soft) 0%, transparent 30%);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .animal-svg-wrap {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+  }
+  .animal-svg-wrap svg {
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .animal-name {
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--chocolate);
+    margin-top: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .animal-stage {
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    position: relative;
+    z-index: 1;
+  }
+  .growth-bar {
+    background: rgba(255,255,255,0.6);
+    border-radius: 999px;
+    height: 8px;
+    margin-top: 10px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+  .growth-fill {
+    background: linear-gradient(90deg, var(--sage), var(--terracotta));
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+  }
+  .growth-text {
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* メンバーカード */
+  .member-card {
+    background: white;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(61, 50, 37, 0.06);
+  }
+  .member-head {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .member-head .avatar {
+    width: 40px; height: 40px;
+  }
+  .member-info { flex: 1; }
+  .member-name { font-weight: 900; color: var(--ink); }
+  .member-sub {
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .member-tasks {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .task-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--cream);
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    width: 100%;
+  }
+  .task-btn.done {
+    background: #e8f0dc;
+    border-color: var(--sage);
+  }
+  .task-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    border: 2px solid #d4c4a8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .task-btn.done .task-check {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: white;
+  }
+  .task-name {
+    flex: 1;
+    text-align: left;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .task-common {
+    font-size: 0.65rem;
+    color: var(--ink-soft);
+    padding: 2px 6px;
+    background: #eee;
+    border-radius: 4px;
+  }
+  .task-pt {
+    font-weight: 900;
+    color: var(--terracotta);
+    font-size: 0.85rem;
+  }
+  .empty-tasks {
+    padding: 24px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  /* ごほうび */
+  .reward-head {
+    background: linear-gradient(135deg, var(--sand) 0%, #ead3b8 100%);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .reward-head-label {
+    font-size: 0.85rem;
+    color: var(--chocolate);
+    font-weight: 700;
+  }
+  .reward-head-value {
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--chocolate);
+  }
+  .reward-card {
+    background: white;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    box-shadow: 0 2px 6px rgba(61, 50, 37, 0.05);
+  }
+  .reward-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--cheek), var(--terracotta));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .reward-body { flex: 1; min-width: 0;}
+  .reward-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .reward-name {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .reward-pt {
+    font-weight: 900;
+    color: var(--terracotta);
+    font-size: 0.85rem;
+  }
+  .reward-action {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+  }
+  .reward-action.can {
+    background: var(--terracotta);
+    color: white;
+  }
+  .reward-action.cant {
+    background: #ececec;
+    color: #aaa;
+  }
+  .reward-claimed {
+    background: #e8f0dc;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: #5a7050;
+  }
+  .reset-link {
+    background: none;
+    border: none;
+    font-family: inherit;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    font-size: 0.7rem;
+    cursor: pointer;
+  }
+  .del-btn {
+    background: none;
+    border: none;
+    color: #b89670;
+    padding: 4px;
+    cursor: pointer;
+  }
+
+  /* ボタン類 */
+  .add-btn {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 2px dashed var(--sand);
+    border-radius: 14px;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+
+  /* セクション */
+  .section {
+    background: white;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(61, 50, 37, 0.05);
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-weight: 900;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .section-add {
+    background: none;
+    border: none;
+    color: var(--terracotta);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .list-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: var(--cream);
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+  .list-row:last-child { margin-bottom: 0; }
+  .list-row .avatar {
+    width: 32px; height: 32px; font-size: 0.75rem;
+  }
+  .list-main { flex: 1; min-width: 0;}
+  .list-name {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.85rem;
+  }
+  .list-sub {
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+  .list-pt {
+    font-weight: 900;
+    color: var(--terracotta);
+    font-size: 0.85rem;
+  }
+
+  /* タブ */
+  .tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 2px solid var(--sand);
+    z-index: 10;
+  }
+  .tab-bar-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .tab {
+    padding: 8px 4px;
+    border-radius: 12px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .tab.active {
+    background: var(--sand);
+    color: var(--chocolate);
+  }
+
+  /* モーダル */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(61, 50, 37, 0.5);
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal {
+    background: white;
+    border-radius: 24px;
+    padding: 20px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+  .modal h3 {
+    font-size: 1.1rem;
+    font-weight: 900;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .modal label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    margin-top: 8px;
+    font-weight: 700;
+  }
+  .modal input[type="text"],
+  .modal input[type="number"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--sand);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--cream);
+  }
+  .modal input:focus {
+    outline: none;
+    border-color: var(--terracotta);
+  }
+  .modal-btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .btn-cancel {
+    flex: 1;
+    padding: 12px;
+    background: var(--beige);
+    color: var(--ink-soft);
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-ok {
+    flex: 1;
+    padding: 12px;
+    background: var(--chocolate);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .btn-ok:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .role-btns {
+    display: flex;
+    gap: 6px;
+  }
+  .role-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid var(--sand);
+    background: white;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .role-btn.active {
+    background: var(--terracotta);
+    color: white;
+    border-color: var(--terracotta);
+  }
+  .mem-check-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .mem-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    border: 2px solid var(--sand);
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mem-check.active {
+    background: #f5efdc;
+    border-color: var(--terracotta);
+  }
+  .mem-check.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .mem-check-box {
+    width: 16px; height: 16px;
+    border-radius: 4px;
+    border: 2px solid #d4c4a8;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mem-check.active .mem-check-box {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: white;
+    font-size: 0.7rem;
+  }
+  .mem-check .avatar {
+    width: 22px; height: 22px; font-size: 0.65rem;
+  }
+  .mem-check .name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .all-check-btn {
+    width: 100%;
+    padding: 10px;
+    background: white;
+    border: 2px solid var(--sand);
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .all-check-btn.active {
+    background: #f5efdc;
+    border-color: var(--terracotta);
+  }
+
+  /* ログイン画面 */
+  .login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--beige);
+  }
+  .login-inner { width: 100%; max-width: 420px; }
+  .login-title {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .login-title .icon { font-size: 2.5rem; }
+  .login-title h1 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .login-title p {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+  .login-card {
+    background: white;
+    border-radius: 20px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+    text-align: left;
+    box-shadow: 0 2px 6px rgba(61, 50, 37, 0.05);
+  }
+  .login-card:active { transform: scale(0.98); }
+  .login-card .avatar { width: 48px; height: 48px; font-size: 1.1rem;}
+  .login-body { flex: 1; }
+  .login-name { font-weight: 900; color: var(--ink);}
+  .login-sub { font-size: 0.72rem; color: var(--ink-soft); margin-top: 2px;}
+  .login-pt {
+    text-align: right;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+  }
+  .login-pt strong {
+    display: block;
+    color: var(--terracotta);
+    font-size: 0.9rem;
+  }
+
+  /* 成長演出 */
+  .celebration {
+    position: fixed;
+    inset: 0;
+    background: rgba(61, 50, 37, 0.7);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .celebration-box {
+    background: white;
+    border-radius: 28px;
+    padding: 28px 24px;
+    text-align: center;
+    max-width: 360px;
+    width: 100%;
+  }
+  .celebration-box h2 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--terracotta);
+    margin-bottom: 8px;
+  }
+  .celebration-box p {
+    color: var(--ink-soft);
+    margin: 8px 0 16px;
+    font-size: 0.9rem;
+  }
+  .celebration-svg-wrap {
+    margin: 10px auto;
+    display: inline-block;
+  }
+  @keyframes pop {
+    0% { transform: scale(0) rotate(-180deg); }
+    60% { transform: scale(1.2) rotate(10deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .celebration-svg-wrap svg {
+    animation: pop 0.8s ease-out;
+  }
+  .celebration-close {
+    background: var(--chocolate);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 900;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .info-box {
+    background: #f5efdc;
+    border: 1.5px solid var(--sand);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+
+  .divider-label {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    margin: 8px 0 4px;
+  }
+
+  .swipe-hint {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ログイン画面 -->
+<div id="login-screen" class="login-screen hidden">
+  <div class="login-inner">
+    <div class="login-title">
+      <div class="icon">🌿</div>
+      <h1>もりの家族きろく</h1>
+      <p>だれが使う？</p>
+    </div>
+    <div id="login-cards"></div>
+  </div>
+</div>
+
+<!-- メイン画面 -->
+<div id="main-screen" class="hidden">
+  <header class="header">
+    <div class="header-inner">
+      <button class="user-btn" onclick="logout()">
+        <div class="avatar" id="header-avatar"></div>
+        <span class="user-name" id="header-name"></span>
+      </button>
+      <div class="points-badge">
+        <span class="points-value" id="header-points">0 pt</span>
+        <span class="points-label" id="header-month"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 日付バー（タスク画面のみ） -->
+    <div id="date-bar" class="date-bar">
+      <button class="date-btn" onclick="shiftDate(-1)">◀</button>
+      <div class="date-center">
+        <input type="date" class="date-input" id="date-input" onchange="onDateChange()">
+        <div class="date-sub" id="date-sub"></div>
+      </div>
+      <button class="date-btn" onclick="shiftDate(1)">▶</button>
+    </div>
+
+    <!-- 自分の動物（タスク画面のみ） -->
+    <div id="my-animal-header" class="animal-header"></div>
+
+    <!-- 各画面 -->
+    <div id="view-home"></div>
+    <div id="view-rewards" class="hidden"></div>
+    <div id="view-settings" class="hidden"></div>
+  </main>
+
+  <nav class="tab-bar">
+    <div class="tab-bar-inner">
+      <button class="tab active" data-view="home" onclick="switchView('home')">
+        <span>✅</span><span>タスク</span>
+      </button>
+      <button class="tab" data-view="rewards" onclick="switchView('rewards')">
+        <span>🎁</span><span>ごほうび</span>
+      </button>
+      <button class="tab" data-view="settings" onclick="switchView('settings')">
+        <span>⚙️</span><span>せってい</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- メンバー初回追加画面 -->
+<div id="init-screen" class="login-screen hidden">
+  <div class="login-inner">
+    <div class="login-title">
+      <div class="icon">🌟</div>
+      <h1>はじめまして！</h1>
+      <p>まずは家族のメンバーを追加しましょう</p>
+    </div>
+    <div style="background: white; border-radius: 20px; padding: 20px;">
+      <input type="text" id="init-name" placeholder="お名前" style="width:100%;padding:10px;border:2px solid var(--sand);border-radius:12px;font-family:inherit;margin-bottom:10px;">
+      <div class="role-btns">
+        <button class="role-btn active" id="init-role-child" onclick="selectInitRole('child')">こども</button>
+        <button class="role-btn" id="init-role-parent" onclick="selectInitRole('parent')">おとな</button>
+      </div>
+      <button class="btn-ok" style="width:100%;margin-top:10px;" onclick="initAddMember()">追加する</button>
+    </div>
+  </div>
+</div>
+
+<!-- モーダル類 -->
+<div id="modal-bg" class="modal-bg hidden" onclick="closeModal(event)">
+  <div class="modal" id="modal-content" onclick="event.stopPropagation()"></div>
+</div>
+
+<!-- 成長演出 -->
+<div id="celebration" class="celebration hidden">
+  <div class="celebration-box">
+    <h2 id="celebration-title">🎉 せいちょうしたよ！</h2>
+    <div class="celebration-svg-wrap" id="celebration-svg"></div>
+    <p id="celebration-desc"></p>
+    <button class="celebration-close" onclick="closeCelebration()">やったー！</button>
+  </div>
+</div>
+
+<script>
+// ============ データ管理 ============
+const STORAGE_PREFIX = 'forestfamily_';
+let state = {
+  members: [],
+  tasks: [],
+  records: {}, // {date: {memberId: [taskId,...]}}
+  rewards: [],
+  currentUserId: null,
+  animalGrowth: {}, // {memberId: {animalType, currentStage, lifetimePoints}}
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_PREFIX + 'state');
+    if (raw) {
+      const loaded = JSON.parse(raw);
+      state = { ...state, ...loaded };
+    }
+  } catch (e) { console.error(e); }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_PREFIX + 'state', JSON.stringify(state));
+  } catch (e) { console.error(e); }
+}
+
+// ============ 初期データ ============
+function initialSetup() {
+  if (state.members.length > 0) return; // 既にあれば何もしない
+
+  const colors = ['#c2825a', '#a8b590', '#d4926a', '#c9b88a', '#8a7550'];
+  state.members = [
+    { id: 'm1', name: 'だいち', role: 'parent', color: colors[0], sub: 'パパ' },
+    { id: 'm2', name: 'さやか', role: 'parent', color: colors[1], sub: 'ママ' },
+    { id: 'm3', name: 'ふうか', role: 'child', color: colors[2], sub: '小4' },
+    { id: 'm4', name: 'すずか', role: 'child', color: colors[3], sub: '小2' },
+    { id: 'm5', name: 'たけひろ', role: 'child', color: colors[4], sub: '4さい' },
+  ];
+
+  state.tasks = [
+    { id: 't1', name: '歯みがき', points: 1, memberIds: ['all'] },
+    { id: 't2', name: 'お片付け', points: 2, memberIds: ['all'] },
+    { id: 't3', name: 'お手伝い', points: 3, memberIds: ['all'] },
+  ];
+
+  state.rewards = [
+    { id: 'r1', name: '好きなおかし', points: 20, claimedBy: null, claimedDate: null },
+    { id: 'r2', name: 'ゲーム30分', points: 15, claimedBy: null, claimedDate: null },
+    { id: 'r3', name: '好きな本1冊', points: 50, claimedBy: null, claimedDate: null },
+    { id: 'r4', name: 'おでかけリクエスト', points: 100, claimedBy: null, claimedDate: null },
+  ];
+
+  // 各メンバーに動物をランダム割当
+  state.members.forEach(m => {
+    assignAnimal(m.id);
+  });
+
+  saveState();
+}
+
+// ============ 動物システム ============
+const ANIMAL_TYPES = ['rabbit', 'bear', 'cat', 'fox', 'panda'];
+const ANIMAL_NAMES = {
+  rabbit: 'うさぎ',
+  bear: 'くま',
+  cat: 'ねこ',
+  fox: 'きつね',
+  panda: 'パンダ',
+};
+
+// 成長段階のしきい値（累計ポイント）
+const STAGES = [
+  { key: 'egg', label: 'たまご', minPoints: 0 },
+  { key: 'baby', label: 'あかちゃん', minPoints: 20 },
+  { key: 'child', label: 'こども', minPoints: 50 },
+  { key: 'adult', label: 'おとな', minPoints: 100 },
+];
+const ADULT_POINTS = 100;
+
+function assignAnimal(memberId) {
+  const animalType = ANIMAL_TYPES[Math.floor(Math.random() * ANIMAL_TYPES.length)];
+  state.animalGrowth[memberId] = {
+    animalType,
+    currentStage: 'egg',
+    lifetimePoints: 0,
+  };
+}
+
+function getStageForPoints(points) {
+  let stage = STAGES[0];
+  for (const s of STAGES) {
+    if (points >= s.minPoints) stage = s;
+  }
+  return stage;
+}
+
+function updateAnimalGrowth(memberId, pointsDelta) {
+  if (!state.animalGrowth[memberId]) assignAnimal(memberId);
+  const g = state.animalGrowth[memberId];
+  const oldStage = g.currentStage;
+  g.lifetimePoints += pointsDelta;
+  if (g.lifetimePoints < 0) g.lifetimePoints = 0;
+  const newStage = getStageForPoints(g.lifetimePoints).key;
+  g.currentStage = newStage;
+  saveState();
+
+  if (oldStage !== newStage && pointsDelta > 0) {
+    // 成長演出
+    showCelebration(memberId);
+  }
+}
+
+// ============ SVG動物描画 ============
+function renderAnimalSVG(animalType, stage, size = 100) {
+  const svgs = {
+    rabbit: {
+      egg: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <ellipse cx="40" cy="45" rx="22" ry="28" fill="#ead9b9" stroke="#a89670" stroke-width="2"/>
+        <circle cx="32" cy="38" r="1.8" fill="#a89670" opacity="0.5"/>
+        <circle cx="48" cy="35" r="1.5" fill="#a89670" opacity="0.5"/>
+        <circle cx="40" cy="55" r="2" fill="#a89670" opacity="0.5"/>
+        <path d="M 30 36 L 34 38 L 30 42 L 34 44" stroke="#7a6850" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="42" r="1.5" fill="#3d3225"/>
+        <circle cx="44" cy="42" r="1.5" fill="#3d3225"/>
+        <circle cx="34" cy="46" r="2" fill="#d4926a" opacity="0.5"/>
+        <circle cx="48" cy="46" r="2" fill="#d4926a" opacity="0.5"/>
+      </svg>`,
+      baby: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <path d="M 25 62 Q 40 76 55 62 L 53 54 L 27 54 Z" fill="#c9b88a" stroke="#8a7550" stroke-width="1.3"/>
+        <ellipse cx="32" cy="22" rx="4" ry="10" fill="#f0e4d0" stroke="#8a7550" stroke-width="1.3"/>
+        <ellipse cx="48" cy="22" rx="4" ry="10" fill="#f0e4d0" stroke="#8a7550" stroke-width="1.3"/>
+        <ellipse cx="32" cy="24" rx="1.5" ry="5" fill="#d4926a" opacity="0.5"/>
+        <ellipse cx="48" cy="24" rx="1.5" ry="5" fill="#d4926a" opacity="0.5"/>
+        <circle cx="40" cy="40" r="16" fill="#f0e4d0" stroke="#8a7550" stroke-width="1.3"/>
+        <path d="M 32 40 Q 34 38 36 40" stroke="#3d3225" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <path d="M 44 40 Q 46 38 48 40" stroke="#3d3225" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <circle cx="28" cy="46" r="3" fill="#d4926a" opacity="0.7"/>
+        <circle cx="52" cy="46" r="3" fill="#d4926a" opacity="0.7"/>
+        <circle cx="40" cy="46" r="1.3" fill="#8a5838"/>
+      </svg>`,
+      child: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g opacity="0.5"><circle cx="12" cy="24" r="2" fill="#d4926a"/><circle cx="68" cy="30" r="1.8" fill="#a8b590"/></g>
+        <ellipse cx="28" cy="18" rx="4.5" ry="13" fill="#e0d0b2" stroke="#7a6850" stroke-width="1.4"/>
+        <ellipse cx="52" cy="18" rx="4.5" ry="13" fill="#e0d0b2" stroke="#7a6850" stroke-width="1.4"/>
+        <ellipse cx="28" cy="20" rx="1.8" ry="7" fill="#d4926a" opacity="0.6"/>
+        <ellipse cx="52" cy="20" rx="1.8" ry="7" fill="#d4926a" opacity="0.6"/>
+        <ellipse cx="40" cy="55" rx="14" ry="11" fill="#e0d0b2" stroke="#7a6850" stroke-width="1.4"/>
+        <path d="M 30 50 L 50 50 L 52 62 L 28 62 Z" fill="#a8b590" stroke="#6a7550" stroke-width="1"/>
+        <circle cx="35" cy="56" r="1" fill="#f5efe6"/>
+        <circle cx="45" cy="56" r="1" fill="#f5efe6"/>
+        <circle cx="40" cy="40" r="15" fill="#e0d0b2" stroke="#7a6850" stroke-width="1.4"/>
+        <ellipse cx="34" cy="40" rx="2.5" ry="3" fill="#3d3225"/>
+        <ellipse cx="46" cy="40" rx="2.5" ry="3" fill="#3d3225"/>
+        <circle cx="34.5" cy="39" r="0.9" fill="white"/>
+        <circle cx="46.5" cy="39" r="0.9" fill="white"/>
+        <circle cx="28" cy="46" r="3" fill="#d4926a" opacity="0.7"/>
+        <circle cx="52" cy="46" r="3" fill="#d4926a" opacity="0.7"/>
+        <path d="M 37 45 Q 40 47 43 45" stroke="#3d3225" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      </svg>`,
+      adult: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g opacity="0.65"><path d="M 8 16 Q 10 12 14 13 Q 13 18 8 16" fill="#a8b590"/><circle cx="12" cy="20" r="2" fill="#d4926a"/><circle cx="70" cy="15" r="2" fill="#c9b88a"/><path d="M 68 50 Q 70 46 74 48 Q 72 52 68 50" fill="#a8b590"/><circle cx="72" cy="60" r="2.3" fill="#b89670"/><circle cx="10" cy="65" r="2" fill="#d4926a"/></g>
+        <circle cx="28" cy="11" r="2.8" fill="#d4926a" stroke="#8a5838" stroke-width="0.7"/>
+        <circle cx="35" cy="8" r="2.5" fill="#a8b590" stroke="#6a7550" stroke-width="0.7"/>
+        <circle cx="45" cy="8" r="2.5" fill="#c9b88a" stroke="#8a7550" stroke-width="0.7"/>
+        <circle cx="52" cy="11" r="2.8" fill="#b89670" stroke="#7a6850" stroke-width="0.7"/>
+        <ellipse cx="28" cy="22" rx="4.5" ry="12" fill="#d4c09c" stroke="#6a5840" stroke-width="1.4"/>
+        <ellipse cx="52" cy="22" rx="4.5" ry="12" fill="#d4c09c" stroke="#6a5840" stroke-width="1.4"/>
+        <ellipse cx="28" cy="24" rx="1.8" ry="7" fill="#c2825a" opacity="0.7"/>
+        <ellipse cx="52" cy="24" rx="1.8" ry="7" fill="#c2825a" opacity="0.7"/>
+        <ellipse cx="40" cy="58" rx="16" ry="12" fill="#d4c09c" stroke="#6a5840" stroke-width="1.4"/>
+        <path d="M 28 52 L 52 52 L 54 66 L 26 66 Z" fill="#a8b590" stroke="#6a7550" stroke-width="1"/>
+        <circle cx="33" cy="58" r="1.2" fill="#fefaf3"/>
+        <circle cx="47" cy="58" r="1.2" fill="#fefaf3"/>
+        <circle cx="40" cy="62" r="1.2" fill="#fefaf3"/>
+        <circle cx="40" cy="42" r="16" fill="#d4c09c" stroke="#6a5840" stroke-width="1.4"/>
+        <ellipse cx="34" cy="42" rx="2.8" ry="3.3" fill="#3d3225"/>
+        <ellipse cx="46" cy="42" rx="2.8" ry="3.3" fill="#3d3225"/>
+        <circle cx="34.5" cy="41" r="1.2" fill="white"/>
+        <circle cx="46.5" cy="41" r="1.2" fill="white"/>
+        <circle cx="27" cy="48" r="3.5" fill="#c2825a" opacity="0.75"/>
+        <circle cx="53" cy="48" r="3.5" fill="#c2825a" opacity="0.75"/>
+        <path d="M 36 48 Q 40 52 44 48" stroke="#3d3225" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      </svg>`
+    },
+    bear: {
+      egg: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <ellipse cx="40" cy="45" rx="22" ry="28" fill="#d4c09c" stroke="#7a5838" stroke-width="2"/>
+        <circle cx="32" cy="38" r="1.8" fill="#7a5838" opacity="0.4"/>
+        <circle cx="48" cy="35" r="1.5" fill="#7a5838" opacity="0.4"/>
+        <path d="M 30 36 L 34 38 L 30 42 L 34 44" stroke="#5c3820" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="42" r="1.5" fill="#3d3225"/>
+        <circle cx="44" cy="42" r="1.5" fill="#3d3225"/>
+        <circle cx="34" cy="46" r="2" fill="#d4926a" opacity="0.6"/>
+        <circle cx="48" cy="46" r="2" fill="#d4926a" opacity="0.6"/>
+      </svg>`,
+      baby: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <path d="M 25 62 Q 40 76 55 62 L 53 54 L 27 54 Z" fill="#a8b590" stroke="#6a7550" stroke-width="1.3"/>
+        <circle cx="28" cy="26" r="6" fill="#b89670" stroke="#5c3820" stroke-width="1.3"/>
+        <circle cx="52" cy="26" r="6" fill="#b89670" stroke="#5c3820" stroke-width="1.3"/>
+        <circle cx="28" cy="27" r="3" fill="#d4926a" opacity="0.5"/>
+        <circle cx="52" cy="27" r="3" fill="#d4926a" opacity="0.5"/>
+        <circle cx="40" cy="42" r="17" fill="#d4b890" stroke="#5c3820" stroke-width="1.3"/>
+        <ellipse cx="40" cy="48" rx="8" ry="6" fill="#ead9b9"/>
+        <path d="M 32 41 Q 34 39 36 41" stroke="#3d3225" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <path d="M 44 41 Q 46 39 48 41" stroke="#3d3225" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="40" cy="46" rx="2" ry="1.5" fill="#3d3225"/>
+        <path d="M 40 48 L 40 50" stroke="#3d3225" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="27" cy="47" r="2.5" fill="#d4926a" opacity="0.6"/>
+        <circle cx="53" cy="47" r="2.5" fill="#d4926a" opacity="0.6"/>
+      </svg>`,
+      child: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g opacity="0.55"><circle cx="12" cy="24" r="2" fill="#d4926a"/><circle cx="68" cy="30" r="1.8" fill="#a8b590"/></g>
+        <circle cx="27" cy="22" r="6.5" fill="#a87550" stroke="#4a2810" stroke-width="1.4"/>
+        <circle cx="53" cy="22" r="6.5" fill="#a87550" stroke="#4a2810" stroke-width="1.4"/>
+        <circle cx="27" cy="23" r="3.2" fill="#d4926a" opacity="0.6"/>
+        <circle cx="53" cy="23" r="3.2" fill="#d4926a" opacity="0.6"/>
+        <ellipse cx="40" cy="58" rx="15" ry="12" fill="#c2a078" stroke="#4a2810" stroke-width="1.4"/>
+        <path d="M 28 48 Q 40 52 52 48 L 52 52 Q 40 55 28 52 Z" fill="#a8b590" stroke="#6a7550" stroke-width="1"/>
+        <circle cx="40" cy="42" r="16" fill="#c2a078" stroke="#4a2810" stroke-width="1.4"/>
+        <ellipse cx="40" cy="48" rx="9" ry="7" fill="#ead9b9"/>
+        <ellipse cx="34" cy="41" rx="2.5" ry="3" fill="#3d3225"/>
+        <ellipse cx="46" cy="41" rx="2.5" ry="3" fill="#3d3225"/>
+        <circle cx="34.5" cy="40" r="0.9" fill="white"/>
+        <circle cx="46.5" cy="40" r="0.9" fill="white"/>
+        <ellipse cx="40" cy="46" rx="2.2" ry="1.7" fill="#3d3225"/>
+        <path d="M 40 48 L 40 50 M 37 51 Q 40 53 43 51" stroke="#3d3225" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <circle cx="27" cy="48" r="3" fill="#d4926a" opacity="0.7"/>
+        <circle cx="53" cy="48" r="3" fill="#d4926a" opacity="0.7"/>
+      </svg>`,
+      adult: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g opacity="0.65"><path d="M 8 16 Q 10 12 14 13 Q 13 18 8 16" fill="#a8b590"/><circle cx="68" cy="18" r="2" fill="#c9b88a"/><path d="M 66 55 Q 68 51 72 53 Q 70 57 66 55" fill="#a8b590"/><circle cx="72" cy="65" r="2.3" fill="#d4926a"/><circle cx="10" cy="65" r="2" fill="#c2825a"/></g>
+        <path d="M 33 13 L 47 13 L 43 18 L 37 18 Z" fill="#c2825a" stroke="#7a4830" stroke-width="0.8"/>
+        <circle cx="40" cy="15.5" r="2" fill="#8a5838"/>
+        <circle cx="27" cy="23" r="6.5" fill="#8a5838" stroke="#3a1a08" stroke-width="1.4"/>
+        <circle cx="53" cy="23" r="6.5" fill="#8a5838" stroke="#3a1a08" stroke-width="1.4"/>
+        <circle cx="27" cy="24" r="3.2" fill="#d4926a" opacity="0.7"/>
+        <circle cx="53" cy="24" r="3.2" fill="#d4926a" opacity="0.7"/>
+        <ellipse cx="40" cy="60" rx="16" ry="13" fill="#a88060" stroke="#3a1a08" stroke-width="1.4"/>
+        <ellipse cx="40" cy="62" rx="8" ry="8" fill="#d4b890"/>
+        <circle cx="40" cy="42" r="17" fill="#a88060" stroke="#3a1a08" stroke-width="1.4"/>
+        <ellipse cx="40" cy="48" rx="9" ry="7.5" fill="#ead9b9"/>
+        <ellipse cx="34" cy="41" rx="2.8" ry="3.3" fill="#3d3225"/>
+        <ellipse cx="46" cy="41" rx="2.8" ry="3.3" fill="#3d3225"/>
+        <circle cx="34.5" cy="40" r="1.1" fill="white"/>
+        <circle cx="46.5" cy="40" r="1.1" fill="white"/>
+        <ellipse cx="40" cy="46" rx="2.5" ry="2" fill="#3d3225"/>
+        <path d="M 40 48 L 40 50 M 36 51 Q 40 54 44 51" stroke="#3d3225" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="49" r="3.5" fill="#c2825a" opacity="0.8"/>
+        <circle cx="54" cy="49" r="3.5" fill="#c2825a" opacity="0.8"/>
+      </svg>`
+    },
+    cat: {
+      egg: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <ellipse cx="40" cy="45" rx="22" ry="28" fill="#d4a890" stroke="#7a5038" stroke-width="2"/>
+        <path d="M 32 35 L 35 37 L 32 39 L 35 41" stroke="#5c3820" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="42" r="1.5" fill="#3d3225"/>
+        <circle cx="44" cy="42" r="1.5" fill="#3d3225"/>
+        <path d="M 30 25 L 32 30 L 34 27 Z" fill="#7a5038"/>
+        <path d="M 46 25 L 48 27 L 50 25 Z" fill="#7a5038"/>
+      </svg>`,
+      baby: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <path d="M 25 62 Q 40 76 55 62 L 53 54 L 27 54 Z" fill="#c9b88a" stroke="#8a7550" stroke-width="1.3"/>
+        <path d="M 28 20 L 32 30 L 36 25 Z" fill="#c2a078" stroke="#5c3820" stroke-width="1.3"/>
+        <path d="M 52 20 L 48 25 L 44 30 Z" fill="#c2a078" stroke="#5c3820" stroke-width="1.3"/>
+        <path d="M 29 23 L 31 28 L 33 26 Z" fill="#d4926a" opacity="0.6"/>
+        <path d="M 51 23 L 49 26 L 47 28 Z" fill="#d4926a" opacity="0.6"/>
+        <circle cx="40" cy="42" r="16" fill="#d4b890" stroke="#5c3820" stroke-width="1.3"/>
+        <path d="M 32 41 Q 34 39 36 41" stroke="#3d3225" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <path d="M 44 41 Q 46 39 48 41" stroke="#3d3225" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <path d="M 38 46 L 40 44 L 42 46 L 40 48 Z" fill="#a8644a"/>
+        <path d="M 40 48 Q 37 50 35 48 M 40 48 Q 43 50 45 48" stroke="#3d3225" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <line x1="24" y1="44" x2="30" y2="44" stroke="#5c3820" stroke-width="0.7"/>
+        <line x1="50" y1="44" x2="56" y2="44" stroke="#5c3820" stroke-width="0.7"/>
+        <circle cx="28" cy="47" r="2.5" fill="#d4926a" opacity="0.6"/>
+        <circle cx="52" cy="47" r="2.5" fill="#d4926a" opacity="0.6"/>
+      </svg>`,
+      child: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g opacity="0.5"><circle cx="12" cy="24" r="2" fill="#d4926a"/><circle cx="68" cy="60" r="1.8" fill="#a8b590"/></g>
+        <path d="M 26 14 L 30 28 L 36 23 Z" fill="#b89070" stroke="#4a2810" stroke-width="1.4"/>
+        <path d="M 54 14 L 50 23 L 44 28 Z" fill="#b89070" stroke="#4a2810" stroke-width="1.4"/>
+        <path d="M 27 18 L 29 26 L 33 22 Z" fill="#d4926a" opacity="0.7"/>
+        <path d="M 53 18 L 47 22 L 51 26 Z" fill="#d4926a" opacity="0.7"/>
+        <ellipse cx="40" cy="58" rx="14" ry="11" fill="#c9a078" stroke="#4a2810" stroke-width="1.4"/>
+        <path d="M 35 48 Q 40 50 45 48 L 45 52 Q 40 54 35 52 Z" fill="#a8b590" stroke="#6a7550" stroke-width="0.8"/>
+        <circle cx="40" cy="42" r="15" fill="#c9a078" stroke="#4a2810" stroke-width="1.4"/>
+        <ellipse cx="34" cy="40" rx="2.5" ry="3" fill="#3d3225"/>
+        <ellipse cx="46" cy="40" rx="2.5" ry="3" fill="#3d3225"/>
+        <circle cx="34.5" cy="39" r="0.9" fill="white"/>
+        <circle cx="46.5" cy="39" r="0.9" fill="white"/>
+        <path d="M 38 45 L 40 43 L 42 45 L 40 47 Z" fill="#a8644a"/>
+        <path d="M 40 47 Q 36 49 34 47 M 40 47 Q 44 49 46 47" stroke="#3d3225" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <line x1="22" y1="43" x2="30" y2="43" stroke="#4a2810" stroke-width="0.8"/>
+        <line x1="22" y1="46" x2="30" y2="45" stroke="#4a2810" stroke-width="0.8"/>
+        <line x1="50" y1="43" x2="58" y2="43" stroke="#4a2810" stroke-width="0.8"/>
+        <line x1="50" y1="45" x2="58" y2="46" stroke="#4a2810" stroke-width="0.8"/>
+        <circle cx="28" cy="46" r="3" fill="#d4926a" opacity="0.7"/>
+        <circle cx="52" cy="46" r="3" fill="#d4926a" opacity="0.7"/>
+      </svg>`,
+      adult: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g opacity="0.65"><circle cx="12" cy="18" r="2" fill="#d4926a"/><path d="M 66 20 Q 68 16 72 18 Q 70 22 66 20" fill="#a8b590"/><circle cx="70" cy="58" r="2.3" fill="#c9b88a"/><circle cx="10" cy="62" r="2" fill="#b89670"/></g>
+        <path d="M 58 60 Q 68 55 66 65 Q 64 72 56 68" fill="#a88060" stroke="#3a1a08" stroke-width="1.4"/>
+        <path d="M 55 18 L 61 16 L 62 21 L 56 22 Z" fill="#c2825a" stroke="#7a4830" stroke-width="0.7"/>
+        <circle cx="58" cy="19" r="1.3" fill="#8a5838"/>
+        <path d="M 24 10 L 30 28 L 38 22 Z" fill="#a88060" stroke="#3a1a08" stroke-width="1.4"/>
+        <path d="M 56 10 L 50 22 L 42 28 Z" fill="#a88060" stroke="#3a1a08" stroke-width="1.4"/>
+        <path d="M 26 15 L 29 25 L 33 21 Z" fill="#d4926a" opacity="0.8"/>
+        <path d="M 54 15 L 47 21 L 51 25 Z" fill="#d4926a" opacity="0.8"/>
+        <ellipse cx="40" cy="60" rx="15" ry="12" fill="#b89070" stroke="#3a1a08" stroke-width="1.4"/>
+        <path d="M 32 48 Q 40 50 48 48 L 48 53 Q 40 55 32 53 Z" fill="#a8b590" stroke="#5a6540" stroke-width="1"/>
+        <circle cx="40" cy="50.5" r="1.5" fill="#5a6540"/>
+        <circle cx="40" cy="42" r="17" fill="#b89070" stroke="#3a1a08" stroke-width="1.4"/>
+        <ellipse cx="34" cy="41" rx="2.8" ry="3.3" fill="#3d3225"/>
+        <ellipse cx="46" cy="41" rx="2.8" ry="3.3" fill="#3d3225"/>
+        <circle cx="34.5" cy="40" r="1.1" fill="white"/>
+        <circle cx="46.5" cy="40" r="1.1" fill="white"/>
+        <path d="M 38 46 L 40 44 L 42 46 L 40 48 Z" fill="#a8644a"/>
+        <path d="M 40 48 Q 36 51 33 48 M 40 48 Q 44 51 47 48" stroke="#3d3225" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <line x1="20" y1="44" x2="30" y2="44" stroke="#3a1a08" stroke-width="0.9"/>
+        <line x1="20" y1="47" x2="30" y2="46" stroke="#3a1a08" stroke-width="0.9"/>
+        <line x1="50" y1="44" x2="60" y2="44" stroke="#3a1a08" stroke-width="0.9"/>
+        <line x1="50" y1="46" x2="60" y2="47" stroke="#3a1a08" stroke-width="0.9"/>
+        <circle cx="27" cy="48" r="3.5" fill="#c2825a" opacity="0.8"/>
+        <circle cx="53" cy="48" r="3.5" fill="#c2825a" opacity="0.8"/>
+      </svg>`
+    },
+    fox: {
+      egg: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <ellipse cx="40" cy="45" rx="22" ry="28" fill="#d4926a" stroke="#7a3818" stroke-width="2"/>
+        <circle cx="32" cy="38" r="1.5" fill="#7a3818" opacity="0.5"/>
+        <circle cx="48" cy="35" r="1.3" fill="#7a3818" opacity="0.5"/>
+        <path d="M 30 36 L 34 38 L 30 42" stroke="#5c2a10" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="42" r="1.5" fill="#3d3225"/>
+        <circle cx="44" cy="42" r="1.5" fill="#3d3225"/>
+        <path d="M 30 22 L 32 28 L 35 25 Z" fill="#8a4828"/>
+        <path d="M 45 25 L 48 28 L 50 22 Z" fill="#8a4828"/>
+      </svg>`,
+      baby: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <path d="M 25 62 Q 40 76 55 62 L 53 54 L 27 54 Z" fill="#c9b88a" stroke="#8a7550" stroke-width="1.3"/>
+        <path d="M 24 18 L 30 32 L 36 26 Z" fill="#c2825a" stroke="#5c2a10" stroke-width="1.3"/>
+        <path d="M 56 18 L 50 26 L 44 32 Z" fill="#c2825a" stroke="#5c2a10" stroke-width="1.3"/>
+        <path d="M 26 23 L 29 30 L 33 25 Z" fill="#fefaf3"/>
+        <path d="M 54 23 L 47 25 L 51 30 Z" fill="#fefaf3"/>
+        <circle cx="40" cy="42" r="16" fill="#c2825a" stroke="#5c2a10" stroke-width="1.3"/>
+        <path d="M 30 45 Q 40 56 50 45 L 50 50 Q 40 54 30 50 Z" fill="#fefaf3"/>
+        <path d="M 32 40 Q 34 38 36 40" stroke="#3d3225" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <path d="M 44 40 Q 46 38 48 40" stroke="#3d3225" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="40" cy="47" rx="1.5" ry="1.2" fill="#3d3225"/>
+        <circle cx="28" cy="46" r="2.5" fill="#a8644a" opacity="0.6"/>
+        <circle cx="52" cy="46" r="2.5" fill="#a8644a" opacity="0.6"/>
+      </svg>`,
+      child: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g opacity="0.5"><path d="M 8 22 Q 10 18 14 19 Q 13 24 8 22" fill="#a8b590"/><circle cx="68" cy="55" r="2" fill="#c9b88a"/></g>
+        <path d="M 22 10 L 30 28 L 38 22 Z" fill="#a85838" stroke="#4a2008" stroke-width="1.4"/>
+        <path d="M 58 10 L 50 22 L 42 28 Z" fill="#a85838" stroke="#4a2008" stroke-width="1.4"/>
+        <path d="M 24 15 L 29 26 L 34 20 Z" fill="#fefaf3"/>
+        <path d="M 56 15 L 46 20 L 51 26 Z" fill="#fefaf3"/>
+        <ellipse cx="40" cy="58" rx="14" ry="11" fill="#b0684a" stroke="#4a2008" stroke-width="1.4"/>
+        <circle cx="40" cy="42" r="15" fill="#b0684a" stroke="#4a2008" stroke-width="1.4"/>
+        <path d="M 30 44 Q 40 54 50 44 L 50 50 Q 40 53 30 50 Z" fill="#fefaf3"/>
+        <ellipse cx="34" cy="40" rx="2.5" ry="3" fill="#3d3225"/>
+        <ellipse cx="46" cy="40" rx="2.5" ry="3" fill="#3d3225"/>
+        <circle cx="34.5" cy="39" r="0.9" fill="white"/>
+        <circle cx="46.5" cy="39" r="0.9" fill="white"/>
+        <ellipse cx="40" cy="46" rx="1.8" ry="1.5" fill="#3d3225"/>
+        <path d="M 40 48 Q 37 50 35 48 M 40 48 Q 43 50 45 48" stroke="#3d3225" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <circle cx="28" cy="46" r="3" fill="#a8644a" opacity="0.6"/>
+        <circle cx="52" cy="46" r="3" fill="#a8644a" opacity="0.6"/>
+      </svg>`,
+      adult: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g opacity="0.65"><path d="M 8 16 Q 10 12 14 13 Q 13 18 8 16" fill="#a8b590"/><circle cx="68" cy="18" r="2" fill="#c9b88a"/><path d="M 66 55 Q 68 51 72 53 Q 70 57 66 55" fill="#a8b590"/><circle cx="72" cy="65" r="2.3" fill="#8a4828"/></g>
+        <path d="M 58 58 Q 70 55 72 65 Q 68 72 60 68" fill="#9a5028" stroke="#3a1808" stroke-width="1.4"/>
+        <path d="M 68 60 Q 72 62 70 68 Q 68 67 68 63" fill="#fefaf3"/>
+        <path d="M 28 12 Q 32 8 36 12" stroke="#6a7550" stroke-width="1.4" fill="#a8b590"/>
+        <path d="M 44 12 Q 48 8 52 12" stroke="#6a7550" stroke-width="1.4" fill="#a8b590"/>
+        <circle cx="40" cy="10" r="2" fill="#c2825a" stroke="#7a4830" stroke-width="0.7"/>
+        <path d="M 22 14 L 30 28 L 38 22 Z" fill="#8a4828" stroke="#3a1808" stroke-width="1.4"/>
+        <path d="M 58 14 L 50 22 L 42 28 Z" fill="#8a4828" stroke="#3a1808" stroke-width="1.4"/>
+        <path d="M 24 18 L 29 26 L 34 20 Z" fill="#fefaf3"/>
+        <path d="M 56 18 L 46 20 L 51 26 Z" fill="#fefaf3"/>
+        <ellipse cx="40" cy="60" rx="16" ry="12" fill="#9a5028" stroke="#3a1808" stroke-width="1.4"/>
+        <ellipse cx="40" cy="62" rx="8" ry="8" fill="#fefaf3"/>
+        <circle cx="40" cy="42" r="17" fill="#9a5028" stroke="#3a1808" stroke-width="1.4"/>
+        <path d="M 28 45 Q 40 56 52 45 L 52 51 Q 40 54 28 51 Z" fill="#fefaf3"/>
+        <ellipse cx="34" cy="41" rx="2.8" ry="3.3" fill="#3d3225"/>
+        <ellipse cx="46" cy="41" rx="2.8" ry="3.3" fill="#3d3225"/>
+        <circle cx="34.5" cy="40" r="1.1" fill="white"/>
+        <circle cx="46.5" cy="40" r="1.1" fill="white"/>
+        <ellipse cx="40" cy="46" rx="2" ry="1.6" fill="#3d3225"/>
+        <path d="M 40 48 Q 36 51 34 48 M 40 48 Q 44 51 46 48" stroke="#3d3225" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <circle cx="27" cy="48" r="3.5" fill="#a8644a" opacity="0.75"/>
+        <circle cx="53" cy="48" r="3.5" fill="#a8644a" opacity="0.75"/>
+      </svg>`
+    },
+    panda: {
+      egg: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <ellipse cx="40" cy="45" rx="22" ry="28" fill="#ead9b9" stroke="#5c4a3a" stroke-width="2"/>
+        <ellipse cx="32" cy="42" rx="3" ry="4" fill="#3d3225" opacity="0.7"/>
+        <ellipse cx="48" cy="42" rx="3" ry="4" fill="#3d3225" opacity="0.7"/>
+        <circle cx="32" cy="43" r="1.2" fill="#fefaf3"/>
+        <circle cx="48" cy="43" r="1.2" fill="#fefaf3"/>
+        <path d="M 30 36 L 34 38 L 30 42" stroke="#5c4a3a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      </svg>`,
+      baby: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <path d="M 25 62 Q 40 76 55 62 L 53 54 L 27 54 Z" fill="#a8b590" stroke="#6a7550" stroke-width="1.3"/>
+        <circle cx="28" cy="24" r="5.5" fill="#3d3225" stroke="#1a1510" stroke-width="1.2"/>
+        <circle cx="52" cy="24" r="5.5" fill="#3d3225" stroke="#1a1510" stroke-width="1.2"/>
+        <circle cx="40" cy="42" r="16" fill="#fefaf3" stroke="#5c4a3a" stroke-width="1.3"/>
+        <ellipse cx="33" cy="42" rx="3" ry="4.5" fill="#3d3225" transform="rotate(-15 33 42)"/>
+        <ellipse cx="47" cy="42" rx="3" ry="4.5" fill="#3d3225" transform="rotate(15 47 42)"/>
+        <path d="M 31 42 Q 33 40 35 42" stroke="#fefaf3" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <path d="M 45 42 Q 47 40 49 42" stroke="#fefaf3" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <ellipse cx="40" cy="46" rx="2" ry="1.5" fill="#3d3225"/>
+        <path d="M 40 47 L 40 49 M 38 50 Q 40 51 42 50" stroke="#3d3225" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <circle cx="27" cy="48" r="2.5" fill="#d4926a" opacity="0.5"/>
+        <circle cx="53" cy="48" r="2.5" fill="#d4926a" opacity="0.5"/>
+      </svg>`,
+      child: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g opacity="0.55"><path d="M 8 22 Q 10 18 14 19 Q 13 24 8 22" fill="#6a7550"/><path d="M 66 58 Q 68 54 72 56 Q 70 60 66 58" fill="#a8b590"/></g>
+        <path d="M 62 20 L 68 15 L 70 18 L 64 22 Z" fill="#6a7550" opacity="0.7"/>
+        <circle cx="27" cy="22" r="6" fill="#3d3225" stroke="#1a1510" stroke-width="1.4"/>
+        <circle cx="53" cy="22" r="6" fill="#3d3225" stroke="#1a1510" stroke-width="1.4"/>
+        <ellipse cx="40" cy="58" rx="14" ry="11" fill="#fefaf3" stroke="#5c4a3a" stroke-width="1.4"/>
+        <circle cx="40" cy="42" r="15" fill="#fefaf3" stroke="#5c4a3a" stroke-width="1.4"/>
+        <ellipse cx="33" cy="41" rx="3.5" ry="5" fill="#3d3225" transform="rotate(-18 33 41)"/>
+        <ellipse cx="47" cy="41" rx="3.5" ry="5" fill="#3d3225" transform="rotate(18 47 41)"/>
+        <ellipse cx="33.5" cy="41" rx="1.8" ry="2.2" fill="#fefaf3"/>
+        <ellipse cx="46.5" cy="41" rx="1.8" ry="2.2" fill="#fefaf3"/>
+        <circle cx="33" cy="40.5" r="1.2" fill="#3d3225"/>
+        <circle cx="47" cy="40.5" r="1.2" fill="#3d3225"/>
+        <ellipse cx="40" cy="46" rx="2.2" ry="1.7" fill="#3d3225"/>
+        <path d="M 40 48 L 40 50 M 37 51 Q 40 53 43 51" stroke="#3d3225" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <circle cx="27" cy="47" r="2.8" fill="#d4926a" opacity="0.5"/>
+        <circle cx="53" cy="47" r="2.8" fill="#d4926a" opacity="0.5"/>
+      </svg>`,
+      adult: `<svg viewBox="0 0 80 80" width="${size}" height="${size}">
+        <g opacity="0.7"><path d="M 6 14 L 14 10 L 12 16 Z" fill="#6a7550"/><path d="M 8 20 L 16 17 L 13 23 Z" fill="#8a9570"/><path d="M 64 10 L 72 14 L 68 18 Z" fill="#6a7550"/><path d="M 68 20 L 74 23 L 70 26 Z" fill="#8a9570"/><path d="M 6 60 L 12 64 L 8 68 Z" fill="#6a7550"/><path d="M 68 62 L 74 65 L 70 68 Z" fill="#8a9570"/></g>
+        <path d="M 32 50 Q 40 52 48 50 L 48 54 Q 40 56 32 54 Z" fill="#c2825a" stroke="#7a4830" stroke-width="1"/>
+        <circle cx="40" cy="52" r="1.5" fill="#7a4830"/>
+        <path d="M 28 12 L 32 8 L 34 12 L 30 14 Z" fill="#6a7550" stroke="#4a5530" stroke-width="0.7"/>
+        <path d="M 46 12 L 50 8 L 52 12 L 48 14 Z" fill="#6a7550" stroke="#4a5530" stroke-width="0.7"/>
+        <circle cx="40" cy="10" r="2" fill="#8a9570"/>
+        <circle cx="27" cy="22" r="6.5" fill="#2a1f15" stroke="#0a0505" stroke-width="1.4"/>
+        <circle cx="53" cy="22" r="6.5" fill="#2a1f15" stroke="#0a0505" stroke-width="1.4"/>
+        <ellipse cx="40" cy="60" rx="16" ry="12" fill="#fefaf3" stroke="#3d3225" stroke-width="1.4"/>
+        <ellipse cx="26" cy="58" rx="4" ry="5" fill="#2a1f15"/>
+        <ellipse cx="54" cy="58" rx="4" ry="5" fill="#2a1f15"/>
+        <circle cx="40" cy="43" r="17" fill="#fefaf3" stroke="#3d3225" stroke-width="1.4"/>
+        <ellipse cx="33" cy="42" rx="4" ry="5.5" fill="#2a1f15" transform="rotate(-20 33 42)"/>
+        <ellipse cx="47" cy="42" rx="4" ry="5.5" fill="#2a1f15" transform="rotate(20 47 42)"/>
+        <ellipse cx="33.5" cy="42" rx="2" ry="2.5" fill="#fefaf3"/>
+        <ellipse cx="46.5" cy="42" rx="2" ry="2.5" fill="#fefaf3"/>
+        <circle cx="33" cy="41.5" r="1.3" fill="#3d3225"/>
+        <circle cx="47" cy="41.5" r="1.3" fill="#3d3225"/>
+        <circle cx="33.3" cy="41" r="0.5" fill="white"/>
+        <circle cx="47.3" cy="41" r="0.5" fill="white"/>
+        <ellipse cx="40" cy="47" rx="2.5" ry="2" fill="#2a1f15"/>
+        <path d="M 40 49 L 40 51 M 36 52 Q 40 55 44 52" stroke="#2a1f15" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="49" r="3.5" fill="#d4926a" opacity="0.7"/>
+        <circle cx="54" cy="49" r="3.5" fill="#d4926a" opacity="0.7"/>
+      </svg>`
+    }
+  };
+  return svgs[animalType][stage] || svgs.rabbit.egg;
+}
+
+// ============ ユーティリティ ============
+function getToday() {
+  return new Date().toISOString().split('T')[0];
+}
+function getMonthKey(dateStr) {
+  return dateStr.substring(0, 7);
+}
+function formatMonth(monthKey) {
+  const [y, m] = monthKey.split('-');
+  return `${y}年${parseInt(m)}月`;
+}
+function formatDate(dateStr) {
+  const d = new Date(dateStr);
+  const days = ['日', '月', '火', '水', '木', '金', '土'];
+  return `${d.getMonth() + 1}月${d.getDate()}日(${days[d.getDay()]})`;
+}
+function isToday(dateStr) {
+  return dateStr === getToday();
+}
+
+// ============ ポイント計算 ============
+function getMonthlyPoints(memberId, monthKey) {
+  let total = 0;
+  Object.entries(state.records).forEach(([date, dayRec]) => {
+    if (getMonthKey(date) !== monthKey) return;
+    const taskIds = dayRec[memberId] || [];
+    taskIds.forEach(tid => {
+      const task = state.tasks.find(t => t.id === tid);
+      if (task) total += task.points;
+    });
+  });
+  state.rewards.forEach(r => {
+    if (r.claimedBy === memberId && r.claimedDate && getMonthKey(r.claimedDate.substring(0, 10)) === monthKey) {
+      total -= r.points;
+    }
+  });
+  return total;
+}
+
+function getTasksForMember(memberId) {
+  return state.tasks.filter(t => t.memberIds.includes(memberId) || t.memberIds.includes('all'));
+}
+
+// ============ 画面制御 ============
+let currentView = 'home';
+let selectedDate = getToday();
+
+function showLogin() {
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('main-screen').classList.add('hidden');
+  document.getElementById('init-screen').classList.add('hidden');
+
+  const container = document.getElementById('login-cards');
+  container.innerHTML = '';
+  const currentMonth = getMonthKey(getToday());
+  state.members.forEach(m => {
+    const pts = getMonthlyPoints(m.id, currentMonth);
+    const btn = document.createElement('button');
+    btn.className = 'login-card';
+    btn.style.borderColor = m.color;
+    btn.innerHTML = `
+      <div class="avatar" style="background:${m.color};">${m.name.charAt(0)}</div>
+      <div class="login-body">
+        <div class="login-name">${m.name}</div>
+        <div class="login-sub">${m.role === 'child' ? 'こども' : 'おとな'} ${m.sub ? '・' + m.sub : ''}</div>
+      </div>
+      <div class="login-pt">
+        <strong>${pts}pt</strong>
+        <span>今月</span>
+      </div>
+    `;
+    btn.onclick = () => { state.currentUserId = m.id; saveState(); showMain(); };
+    container.appendChild(btn);
+  });
+}
+
+function showMain() {
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('main-screen').classList.remove('hidden');
+  document.getElementById('init-screen').classList.add('hidden');
+  renderHeader();
+  switchView(currentView);
+}
+
+function logout() {
+  state.currentUserId = null;
+  saveState();
+  showLogin();
+}
+
+function renderHeader() {
+  const me = state.members.find(m => m.id === state.currentUserId);
+  if (!me) return;
+  const pts = getMonthlyPoints(me.id, getMonthKey(getToday()));
+  document.getElementById('header-avatar').textContent = me.name.charAt(0);
+  document.getElementById('header-avatar').style.background = me.color;
+  document.getElementById('header-name').textContent = me.name;
+  document.getElementById('header-points').textContent = pts + ' pt';
+  document.getElementById('header-month').textContent = formatMonth(getMonthKey(getToday()));
+}
+
+function switchView(view) {
+  currentView = view;
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.view === view);
+  });
+
+  document.getElementById('view-home').classList.add('hidden');
+  document.getElementById('view-rewards').classList.add('hidden');
+  document.getElementById('view-settings').classList.add('hidden');
+  document.getElementById('date-bar').classList.add('hidden');
+  document.getElementById('my-animal-header').classList.add('hidden');
+
+  if (view === 'home') {
+    document.getElementById('date-bar').classList.remove('hidden');
+    document.getElementById('my-animal-header').classList.remove('hidden');
+    document.getElementById('view-home').classList.remove('hidden');
+    renderHome();
+  } else if (view === 'rewards') {
+    document.getElementById('view-rewards').classList.remove('hidden');
+    renderRewards();
+  } else if (view === 'settings') {
+    document.getElementById('view-settings').classList.remove('hidden');
+    renderSettings();
+  }
+}
+
+// ============ ホーム画面描画 ============
+function renderHome() {
+  document.getElementById('date-input').value = selectedDate;
+  const sub = document.getElementById('date-sub');
+  sub.innerHTML = formatDate(selectedDate) + (isToday(selectedDate) ? '<span class="today-tag">きょう</span>' : '');
+
+  renderMyAnimal();
+
+  const container = document.getElementById('view-home');
+  container.innerHTML = '';
+
+  const membersToShow = state.members.filter(m => m.id === state.currentUserId);
+  membersToShow.forEach(m => {
+    const dayRec = state.records[selectedDate] || {};
+    const completedTasks = dayRec[m.id] || [];
+    const memberTasks = getTasksForMember(m.id);
+    const dayPoints = completedTasks.reduce((sum, tid) => {
+      const t = state.tasks.find(tk => tk.id === tid);
+      return sum + (t ? t.points : 0);
+    }, 0);
+    const monthPoints = getMonthlyPoints(m.id, getMonthKey(selectedDate));
+
+    const card = document.createElement('div');
+    card.className = 'member-card';
+    card.innerHTML = `
+      <div class="member-head" style="background:${m.color}22">
+        <div class="avatar" style="background:${m.color};">${m.name.charAt(0)}</div>
+        <div class="member-info">
+          <div class="member-name">${m.name} <span style="font-size:0.7rem;color:var(--ink-soft);font-weight:500;">${m.sub ? '・'+m.sub : ''}</span></div>
+          <div class="member-sub">この日 +${dayPoints}pt ／ 今月 ${monthPoints}pt</div>
+        </div>
+      </div>
+      <div class="member-tasks" id="tasks-${m.id}">
+        ${memberTasks.length === 0
+          ? `<div class="empty-tasks">タスクがありません。<br>「せってい」から追加してください。</div>`
+          : memberTasks.map(t => {
+              const done = completedTasks.includes(t.id);
+              return `
+                <button class="task-btn ${done ? 'done' : ''}" onclick="toggleTask('${m.id}', '${t.id}')">
+                  <span class="task-check">${done ? '✓' : ''}</span>
+                  <span class="task-name">${escapeHtml(t.name)}</span>
+                  ${t.memberIds.includes('all') ? '<span class="task-common">共通</span>' : ''}
+                  <span class="task-pt">+${t.points}pt</span>
+                </button>
+              `;
+            }).join('')
+        }
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function renderMyAnimal() {
+  const me = state.members.find(m => m.id === state.currentUserId);
+  if (!me) return;
+  if (!state.animalGrowth[me.id]) assignAnimal(me.id);
+  const g = state.animalGrowth[me.id];
+  const stage = getStageForPoints(g.lifetimePoints);
+  const header = document.getElementById('my-animal-header');
+  const ratio = Math.min(100, (g.lifetimePoints / ADULT_POINTS) * 100);
+  const remaining = Math.max(0, ADULT_POINTS - g.lifetimePoints);
+
+  header.innerHTML = `
+    <div class="animal-svg-wrap">${renderAnimalSVG(g.animalType, stage.key, 110)}</div>
+    <div class="animal-name">${me.name}の${ANIMAL_NAMES[g.animalType]} <span style="color:var(--ink-soft);">（${stage.label}）</span></div>
+    <div class="animal-stage">ずっと累計 ${g.lifetimePoints}pt</div>
+    <div class="growth-bar"><div class="growth-fill" style="width:${ratio}%;"></div></div>
+    <div class="growth-text">${stage.key === 'adult' ? '🌸 おとなになりました！ 🌸' : `あと ${remaining}pt でおとなに！`}</div>
+  `;
+}
+
+function toggleTask(memberId, taskId) {
+  const dayRec = state.records[selectedDate] || {};
+  const memTasks = dayRec[memberId] || [];
+  const task = state.tasks.find(t => t.id === taskId);
+  if (!task) return;
+
+  let delta = 0;
+  if (memTasks.includes(taskId)) {
+    dayRec[memberId] = memTasks.filter(id => id !== taskId);
+    delta = -task.points;
+  } else {
+    dayRec[memberId] = [...memTasks, taskId];
+    delta = task.points;
+  }
+  state.records[selectedDate] = dayRec;
+  saveState();
+
+  updateAnimalGrowth(memberId, delta);
+
+  renderHome();
+  renderHeader();
+}
+
+// ============ ごほうび画面 ============
+function renderRewards() {
+  const me = state.members.find(m => m.id === state.currentUserId);
+  if (!me) return;
+  const currentMonth = getMonthKey(getToday());
+  const myPoints = getMonthlyPoints(me.id, currentMonth);
+
+  const container = document.getElementById('view-rewards');
+  container.innerHTML = `
+    <div class="reward-head">
+      <div class="reward-head-label">${formatMonth(currentMonth)}の${me.name}のポイント</div>
+      <div class="reward-head-value">${myPoints}pt</div>
+    </div>
+    <button class="add-btn" onclick="openAddReward()">＋ ごほうびを追加</button>
+    <div id="reward-list"></div>
+  `;
+
+  const list = document.getElementById('reward-list');
+  if (state.rewards.length === 0) {
+    list.innerHTML = '<div style="text-align:center;color:var(--ink-soft);padding:20px;">まだごほうびがありません</div>';
+    return;
+  }
+
+  state.rewards.forEach(r => {
+    const claimer = r.claimedBy ? state.members.find(m => m.id === r.claimedBy) : null;
+    const canClaim = !r.claimedBy && myPoints >= r.points;
+    const card = document.createElement('div');
+    card.className = 'reward-card';
+    card.innerHTML = `
+      <div class="reward-icon">🎁</div>
+      <div class="reward-body">
+        <div class="reward-top">
+          <div>
+            <div class="reward-name">${escapeHtml(r.name)}</div>
+            <div class="reward-pt">${r.points}pt</div>
+          </div>
+          <button class="del-btn" onclick="deleteReward('${r.id}', '${escapeHtml(r.name)}')">🗑</button>
+        </div>
+        ${claimer
+          ? `<div class="reward-claimed"><span>🎉 ${claimer.name} がゲット！</span><button class="reset-link" onclick="resetReward('${r.id}')">もどす</button></div>`
+          : `<button class="reward-action ${canClaim ? 'can' : 'cant'}" onclick="${canClaim ? `claimReward('${r.id}')` : ''}">${canClaim ? `${r.points}ptで交換` : `あと ${r.points - myPoints}pt`}</button>`
+        }
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function claimReward(id) {
+  const r = state.rewards.find(x => x.id === id);
+  if (!r) return;
+  const currentMonth = getMonthKey(getToday());
+  if (getMonthlyPoints(state.currentUserId, currentMonth) < r.points) {
+    alert('ポイントが足りません');
+    return;
+  }
+  if (!confirm(`${r.points}ポイント使って「${r.name}」をもらいますか？`)) return;
+  r.claimedBy = state.currentUserId;
+  r.claimedDate = new Date().toISOString();
+  saveState();
+  renderRewards();
+  renderHeader();
+}
+
+function resetReward(id) {
+  const r = state.rewards.find(x => x.id === id);
+  if (!r) return;
+  r.claimedBy = null;
+  r.claimedDate = null;
+  saveState();
+  renderRewards();
+  renderHeader();
+}
+
+function deleteReward(id, name) {
+  if (!confirm(`ごほうび「${name}」を削除しますか？`)) return;
+  state.rewards = state.rewards.filter(r => r.id !== id);
+  saveState();
+  renderRewards();
+}
+
+// ============ 設定画面 ============
+function renderSettings() {
+  const container = document.getElementById('view-settings');
+  const currentMonth = getMonthKey(getToday());
+  container.innerHTML = `
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">📅 今月のポイント</div>
+      </div>
+      <div>${state.members.map(m => {
+        const pts = getMonthlyPoints(m.id, currentMonth);
+        return `<div class="list-row">
+          <div class="avatar" style="background:${m.color};">${m.name.charAt(0)}</div>
+          <div class="list-main">
+            <div class="list-name">${m.name}</div>
+          </div>
+          <div class="list-pt">${pts}pt</div>
+        </div>`;
+      }).join('')}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">👥 メンバー</div>
+        <button class="section-add" onclick="openAddMember()">＋ 追加</button>
+      </div>
+      <div>${state.members.map(m => `
+        <div class="list-row">
+          <div class="avatar" style="background:${m.color};">${m.name.charAt(0)}</div>
+          <div class="list-main">
+            <div class="list-name">${m.name}</div>
+            <div class="list-sub">${m.role === 'child' ? 'こども' : 'おとな'}${m.sub ? '・' + m.sub : ''}</div>
+          </div>
+          <button class="del-btn" onclick="deleteMember('${m.id}', '${escapeHtml(m.name)}')">🗑</button>
+        </div>
+      `).join('')}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">✅ タスク</div>
+        <button class="section-add" onclick="openAddTask()">＋ 追加</button>
+      </div>
+      <div>${state.tasks.length === 0
+        ? '<div style="text-align:center;color:var(--ink-soft);padding:16px;font-size:0.85rem;">タスクを追加してください</div>'
+        : state.tasks.map(t => {
+            const assignedNames = t.memberIds.includes('all')
+              ? '全員共通'
+              : t.memberIds.map(id => state.members.find(m => m.id === id)?.name).filter(Boolean).join('・');
+            return `<div class="list-row">
+              <div class="list-main">
+                <div class="list-name">${escapeHtml(t.name)}</div>
+                <div class="list-sub">${assignedNames}</div>
+              </div>
+              <div class="list-pt">+${t.points}pt</div>
+              <button class="del-btn" onclick="deleteTask('${t.id}', '${escapeHtml(t.name)}')">🗑</button>
+            </div>`;
+          }).join('')
+      }</div>
+    </div>
+
+    <div class="info-box">
+      💡 使えるポイントは月ごとにリセットされます。<br>
+      動物の累計ポイントはリセットされず、ずっと成長していきます。<br>
+      ごほうびを交換しても、動物の累計は減りません。
+    </div>
+  `;
+}
+
+// ============ モーダル ============
+let modalState = {};
+function openAddMember() {
+  modalState = { role: 'child' };
+  document.getElementById('modal-content').innerHTML = `
+    <h3>メンバーを追加</h3>
+    <label>お名前</label>
+    <input type="text" id="m-name" placeholder="例：たろう">
+    <label>補足（任意）</label>
+    <input type="text" id="m-sub" placeholder="例：小4、パパ など">
+    <label>区分</label>
+    <div class="role-btns">
+      <button class="role-btn active" id="rb-child" onclick="setRole('child')">こども</button>
+      <button class="role-btn" id="rb-parent" onclick="setRole('parent')">おとな</button>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">キャンセル</button>
+      <button class="btn-ok" onclick="addMember()">追加</button>
+    </div>
+  `;
+  document.getElementById('modal-bg').classList.remove('hidden');
+}
+function setRole(r) {
+  modalState.role = r;
+  document.getElementById('rb-child').classList.toggle('active', r === 'child');
+  document.getElementById('rb-parent').classList.toggle('active', r === 'parent');
+}
+function addMember() {
+  const name = document.getElementById('m-name').value.trim();
+  const sub = document.getElementById('m-sub').value.trim();
+  if (!name) return;
+  const colors = ['#c2825a', '#a8b590', '#d4926a', '#c9b88a', '#8a7550', '#6a8570', '#b47850'];
+  const newM = {
+    id: 'm' + Date.now(),
+    name, role: modalState.role,
+    color: colors[state.members.length % colors.length],
+    sub,
+  };
+  state.members.push(newM);
+  assignAnimal(newM.id);
+  saveState();
+  closeModal();
+  renderSettings();
+}
+function deleteMember(id, name) {
+  if (!confirm(`「${name}」を削除しますか？\nこのメンバーの記録もすべて削除されます。`)) return;
+  state.members = state.members.filter(m => m.id !== id);
+  state.tasks = state.tasks.map(t => ({
+    ...t,
+    memberIds: t.memberIds.filter(mid => mid !== id)
+  })).filter(t => t.memberIds.length > 0);
+  delete state.animalGrowth[id];
+  if (state.currentUserId === id) state.currentUserId = null;
+  saveState();
+  if (!state.currentUserId) showLogin();
+  else renderSettings();
+}
+
+function openAddTask() {
+  modalState = { memberIds: [] };
+  const memCheckHtml = state.members.map(m => `
+    <button class="mem-check" id="mc-${m.id}" onclick="toggleMem('${m.id}')">
+      <div class="mem-check-box"></div>
+      <div class="avatar" style="background:${m.color};">${m.name.charAt(0)}</div>
+      <span class="name">${escapeHtml(m.name)}</span>
+    </button>
+  `).join('');
+  document.getElementById('modal-content').innerHTML = `
+    <h3>タスクを追加</h3>
+    <label>だれのタスク？（複数選択OK）</label>
+    <button class="all-check-btn" id="mc-all" onclick="toggleAllMem()">
+      <div class="mem-check-box"></div>
+      <span>全員共通</span>
+    </button>
+    <div class="divider-label">または個別選択</div>
+    <div class="mem-check-row">${memCheckHtml}</div>
+    <label>タスク名</label>
+    <input type="text" id="t-name" placeholder="例：宿題、お手伝い">
+    <label>ポイント</label>
+    <input type="number" id="t-pts" value="1" min="1">
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">キャンセル</button>
+      <button class="btn-ok" onclick="addTask()">追加</button>
+    </div>
+  `;
+  document.getElementById('modal-bg').classList.remove('hidden');
+}
+function toggleMem(id) {
+  if (modalState.memberIds.includes('all')) {
+    modalState.memberIds = [];
+    document.getElementById('mc-all').classList.remove('active');
+  }
+  if (modalState.memberIds.includes(id)) {
+    modalState.memberIds = modalState.memberIds.filter(x => x !== id);
+  } else {
+    modalState.memberIds.push(id);
+  }
+  state.members.forEach(m => {
+    const el = document.getElementById('mc-' + m.id);
+    if (el) el.classList.toggle('active', modalState.memberIds.includes(m.id));
+  });
+}
+function toggleAllMem() {
+  if (modalState.memberIds.includes('all')) {
+    modalState.memberIds = [];
+    document.getElementById('mc-all').classList.remove('active');
+  } else {
+    modalState.memberIds = ['all'];
+    document.getElementById('mc-all').classList.add('active');
+    state.members.forEach(m => {
+      const el = document.getElementById('mc-' + m.id);
+      if (el) el.classList.remove('active');
+    });
+  }
+}
+function addTask() {
+  const name = document.getElementById('t-name').value.trim();
+  const pts = parseInt(document.getElementById('t-pts').value) || 1;
+  if (!name || modalState.memberIds.length === 0) return;
+  state.tasks.push({
+    id: 't' + Date.now(),
+    name, points: pts,
+    memberIds: modalState.memberIds,
+  });
+  saveState();
+  closeModal();
+  renderSettings();
+}
+function deleteTask(id, name) {
+  if (!confirm(`タスク「${name}」を削除しますか？`)) return;
+  state.tasks = state.tasks.filter(t => t.id !== id);
+  saveState();
+  renderSettings();
+}
+
+function openAddReward() {
+  document.getElementById('modal-content').innerHTML = `
+    <h3>ごほうびを追加</h3>
+    <label>ごほうびの名前</label>
+    <input type="text" id="r-name" placeholder="例：おかし、ゲーム30分">
+    <label>必要ポイント</label>
+    <input type="number" id="r-pts" value="10" min="1">
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">キャンセル</button>
+      <button class="btn-ok" onclick="addReward()">追加</button>
+    </div>
+  `;
+  document.getElementById('modal-bg').classList.remove('hidden');
+}
+function addReward() {
+  const name = document.getElementById('r-name').value.trim();
+  const pts = parseInt(document.getElementById('r-pts').value) || 10;
+  if (!name) return;
+  state.rewards.push({
+    id: 'r' + Date.now(),
+    name, points: pts,
+    claimedBy: null, claimedDate: null,
+  });
+  saveState();
+  closeModal();
+  renderRewards();
+}
+
+function closeModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('modal-bg').classList.add('hidden');
+}
+
+// ============ 日付操作 ============
+function shiftDate(d) {
+  const dt = new Date(selectedDate);
+  dt.setDate(dt.getDate() + d);
+  selectedDate = dt.toISOString().split('T')[0];
+  renderHome();
+}
+function onDateChange() {
+  selectedDate = document.getElementById('date-input').value;
+  renderHome();
+}
+
+// ============ 成長演出 ============
+function showCelebration(memberId) {
+  const m = state.members.find(x => x.id === memberId);
+  const g = state.animalGrowth[memberId];
+  if (!m || !g) return;
+  const stage = getStageForPoints(g.lifetimePoints);
+
+  document.getElementById('celebration-title').textContent = `🎉 ${m.name}の${ANIMAL_NAMES[g.animalType]}が せいちょうしたよ！`;
+  document.getElementById('celebration-svg').innerHTML = renderAnimalSVG(g.animalType, stage.key, 140);
+  document.getElementById('celebration-desc').textContent = `「${stage.label}」になりました！`;
+  document.getElementById('celebration').classList.remove('hidden');
+}
+function closeCelebration() {
+  document.getElementById('celebration').classList.add('hidden');
+}
+
+// ============ 初回メンバー追加 ============
+let initRole = 'child';
+function selectInitRole(r) {
+  initRole = r;
+  document.getElementById('init-role-child').classList.toggle('active', r === 'child');
+  document.getElementById('init-role-parent').classList.toggle('active', r === 'parent');
+}
+function initAddMember() {
+  const name = document.getElementById('init-name').value.trim();
+  if (!name) return;
+  const colors = ['#c2825a', '#a8b590', '#d4926a', '#c9b88a', '#8a7550'];
+  const newM = {
+    id: 'm' + Date.now(),
+    name, role: initRole,
+    color: colors[state.members.length % colors.length],
+  };
+  state.members.push(newM);
+  assignAnimal(newM.id);
+  saveState();
+  document.getElementById('init-screen').classList.add('hidden');
+  showLogin();
+}
+
+// ============ HTMLエスケープ ============
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/[&<>"']/g, s => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[s]));
+}
+
+// ============ 起動 ============
+loadState();
+initialSetup();
+
+// 各メンバーに動物が割り当てられていない場合のマイグレーション
+state.members.forEach(m => {
+  if (!state.animalGrowth[m.id]) assignAnimal(m.id);
+});
+saveState();
+
+if (state.members.length === 0) {
+  document.getElementById('init-screen').classList.remove('hidden');
+} else if (state.currentUserId && state.members.find(m => m.id === state.currentUserId)) {
+  showMain();
+} else {
+  showLogin();
+}
+</script>
+</body>
+</html>
